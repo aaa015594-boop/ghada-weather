@@ -49,7 +49,7 @@ nav a:hover,nav a:focus-visible{background:var(--line);color:var(--ink);outline:
 <a class="logo" href="#top" aria-label="طقس الغضا">
 <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e8c48a"/><path d="M3 23 Q11 17 18 21 T31 20 V27 Q24 33 17 33 Q8 33 3 23Z" fill="#c98a3e"/><rect x="16" y="12" width="2" height="9" fill="#5a3a16"/><ellipse cx="17" cy="11" rx="7" ry="6" fill="#4f6d1f"/></svg>
 طقس الغضا</a>
-<nav aria-label="أقسام الصفحة"><a href="#now">الآن</a><a href="#hours">الساعات القادمة</a><a href="#week">الأسبوع</a><a href="#tips">النصائح</a></nav>
+<nav aria-label="أقسام الصفحة"><a href="#now">الآن</a><a href="#plan">خطط كشتتك</a><a href="#hours">الساعات القادمة</a><a href="#week">الأسبوع</a><a href="#tips">النصائح</a></nav>
 <div class="live"><span class="dot"></span><span id="upd">جارٍ التحديث…</span></div>
 </div>
 </header>
@@ -143,17 +143,51 @@ nav a:hover,nav a:focus-visible{background:var(--line);color:var(--ink);outline:
 .st b{display:block;font:700 28px/1.2 Tajawal;margin-top:4px;white-space:nowrap}
 .st b em{font-style:normal;font-size:15px;font-weight:500;color:var(--mute);margin-inline-start:4px}
 .st .sub{font-size:13px;color:var(--mute);margin-top:2px}
-.alerts{display:grid;gap:10px;margin-top:16px}
-.al{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;background:var(--warnbg);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
-.al b{color:var(--warn)}
-.al.ok{background:color-mix(in srgb,var(--olive) 12%,var(--panel));border-color:color-mix(in srgb,var(--olive) 35%,transparent)}
-.al.ok b{color:var(--olive)}
-.al svg{flex:none;margin-top:3px}
+.plan{margin-top:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--sand) 45%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.plan h3{font-size:clamp(22px,3vw,30px)}
+.plan>p{margin:6px 0 14px;color:var(--mute)}
+.pf{display:flex;gap:8px;flex-wrap:wrap}
+.pf input{flex:1 1 220px;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px Tajawal;padding:0 16px}
+.pf input:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px color-mix(in srgb,var(--olive) 25%,transparent)}
+.pf button{min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:700 17px Tajawal;cursor:pointer}
+.pf button:focus-visible,.pchips button:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.pchips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.pchips button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Tajawal;cursor:pointer;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.pchips button[aria-pressed=true]{background:var(--olive);color:#fff;border-color:var(--olive)}
+.pchips i{font-style:normal;width:9px;height:9px;border-radius:50%}
+.perr{color:var(--warn);font-size:14px;margin:8px 0 0;min-height:1em}
+.pres{display:grid;gap:14px;margin-top:10px}
+.pres h4{margin:0;font:700 20px Reem Kufi}
+.notes{display:grid;gap:8px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.6}
+.note.hot{border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:var(--warnbg)}
+.dn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.dn{grid-template-columns:minmax(0,1fr)}}
+.dnc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.dnc h5{margin:0 0 8px;font:700 17px Tajawal;display:flex;gap:6px;align-items:center}
+.dnc dl{margin:0;display:grid;grid-template-columns:auto auto;gap:6px 12px}
+.dnc dt{color:var(--mute);font-size:14px}.dnc dd{margin:0;text-align:left;font-weight:700;white-space:nowrap;display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.wch{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.wch small{color:var(--mute);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:10px;direction:ltr}
+.bars div{flex:1;position:relative;height:100%;display:flex;align-items:flex-end;border-radius:4px}
+.bars div.n{background:rgba(40,70,130,.10)}
+.bars b{display:block;width:100%;border-radius:4px 4px 0 0;min-height:3px}
+.blab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px;direction:ltr}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}.lg span{display:flex;gap:5px;align-items:center}.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 </style>
 <section class="band" id="now"><div class="wrap">
 <div class="sh"><h2>الطقس الآن</h2><p id="nowNote"></p></div>
 <div class="grid" id="nowGrid"></div>
-<div class="alerts" id="alerts"></div>
+<div class="plan" id="plan">
+<h3>ناوي تكشت الأيام القادمة؟</h3>
+<p>اكتب اليوم اللي تبي تطلع فيه خلال الأسبوع الجاي، وأعطيك النصيحة وتقرير الطقس نهاره وليله.</p>
+<form class="pf" id="pf" role="search"><input id="pq" list="pdl" placeholder="مثلاً: السبت، بكرة، الخميس" autocomplete="off" aria-label="اليوم اللي ناوي تكشت فيه"><button type="submit">ابحث</button></form>
+<datalist id="pdl"></datalist>
+<div class="pchips" id="pchips" role="group" aria-label="أيام الأسبوع"></div>
+<p class="perr" id="perr" aria-live="polite"></p>
+<div class="pres" id="pres" aria-live="polite"></div>
+</div>
 </div></section>
 
 <style>
@@ -287,25 +321,26 @@ const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}
 `&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m`+
 `&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day`+
 `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,cloud_cover_mean`;
-const q=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&timezone=Asia%2FRiyadh&current=dust,pm10`;
+const q=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&timezone=Asia%2FRiyadh&current=dust,pm10&hourly=dust,pm10&forecast_days=5`;
 let data,dust=null,demo=false;
 try{const r=await fetch(u);if(!r.ok)throw 0;data=await r.json();}catch(e){data=sample();demo=true;}
 if(!demo){try{const r=await fetch(u+'&models=ecmwf_ifs025');if(r.ok){const ec=await r.json();
 const KEYS=/^(wind_|precipitation|cloud_cover|weather_code)/;
 for(const g of ['current','hourly','daily']){if(!ec[g]||!data[g])continue;for(const k in ec[g]){if(!KEYS.test(k))continue;const v=ec[g][k];
 if(Array.isArray(v)){data[g][k]=v.map((x,i)=>x==null?data[g][k]?.[i]:x);}else if(v!=null)data[g][k]=v;}}data._ec=true;}}catch(e){}}
-try{if(!demo){const r=await fetch(q);if(r.ok)dust=(await r.json()).current;}}catch(e){}
+try{if(!demo){const r=await fetch(q);if(r.ok){const j=await r.json();dust=j.current;dust._h=j.hourly;}}}catch(e){}
 if(demo)dust={dust:60,pm10:110};
 $('demo').style.display=demo?'block':'none';
 render(data,dust,demo);}
 
+const loc=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:00`;
 function sample(){const now=new Date();now.setMinutes(0,0,0);const T=[],h={time:[],temperature_2m:[],precipitation_probability:[],precipitation:[],weather_code:[],wind_speed_10m:[],wind_direction_10m:[],wind_gusts_10m:[],is_day:[],cloud_cover:[]};
-for(let i=0;i<168;i++){const d=new Date(now.getTime()+i*3600e3);const hr=d.getHours();h.time.push(d.toISOString());h.temperature_2m.push(12+8*Math.sin((hr-9)/24*2*Math.PI)+Math.sin(i/30));
+for(let i=0;i<168;i++){const d=new Date(now.getTime()+i*3600e3);const hr=d.getHours();h.time.push(loc(d));h.temperature_2m.push(12+8*Math.sin((hr-9)/24*2*Math.PI)+Math.sin(i/30));
 const wet=i>3&&i<12;h.precipitation_probability.push(wet?60+i*2:10);h.precipitation.push(wet?+(0.4+Math.sin(i)*.4+0.6).toFixed(1):0);h.weather_code.push(wet?63:i%24<8?1:2);
-h.wind_speed_10m.push(18+8*Math.sin(i/5));h.wind_direction_10m.push(310+10*Math.sin(i/7));h.wind_gusts_10m.push(32+10*Math.sin(i/5));h.is_day.push(hr>6&&hr<18?1:0);h.cloud_cover.push(wet?90:Math.round(30+30*Math.sin(i/6)));}
+h.wind_speed_10m.push(i>36&&i<60?(hr>=18||hr<6?19:8):hr>=18||hr<6?6:3+Math.abs(Math.sin(i/5))*8);h.wind_direction_10m.push(310+10*Math.sin(i/7));h.wind_gusts_10m.push(32+10*Math.sin(i/5));h.is_day.push(hr>6&&hr<18?1:0);h.cloud_cover.push(wet?90:Math.round(30+30*Math.sin(i/6)));}
 const dl={time:[],weather_code:[],temperature_2m_max:[],temperature_2m_min:[],precipitation_sum:[],precipitation_probability_max:[],wind_speed_10m_max:[],wind_gusts_10m_max:[],wind_direction_10m_dominant:[],cloud_cover_mean:[]};
-const rs=[6.2,1.4,0,0,2.5,0,0],pp=[80,45,10,5,55,10,5];
-for(let i=0;i<7;i++){const d=new Date(now.getTime()+i*864e5);dl.time.push(d.toISOString().slice(0,10));dl.weather_code.push(rs[i]>3?63:rs[i]>0?61:i%2?2:1);dl.temperature_2m_max.push(21-i%3);dl.temperature_2m_min.push(8+i%3);dl.precipitation_sum.push(rs[i]);dl.precipitation_probability_max.push(pp[i]);dl.wind_speed_10m_max.push(24+i*2%9);dl.wind_gusts_10m_max.push(40+i*3%12);dl.wind_direction_10m_dominant.push(300+i*8);dl.cloud_cover_mean.push([85,60,20,15,70,30,10][i]);}
+const rs=[6.2,1.4,0,0,2.5,0,0],pp=[80,45,10,5,55,10,5];const day0=new Date(now);day0.setHours(0);
+for(let i=0;i<7;i++){const d=new Date(day0.getTime()+i*864e5);dl.time.push(loc(d).slice(0,10));dl.weather_code.push(rs[i]>3?63:rs[i]>0?61:i%2?2:1);dl.temperature_2m_max.push(21-i%3);dl.temperature_2m_min.push(8+i%3);dl.precipitation_sum.push(rs[i]);dl.precipitation_probability_max.push(pp[i]);dl.wind_speed_10m_max.push(24+i*2%9);dl.wind_gusts_10m_max.push(40+i*3%12);dl.wind_direction_10m_dominant.push(300+i*8);dl.cloud_cover_mean.push([85,60,20,15,70,30,10][i]);}
 return{current:{time:now.toISOString(),temperature_2m:17,apparent_temperature:14,relative_humidity_2m:48,is_day:1,precipitation:0.8,weather_code:61,cloud_cover:70,wind_speed_10m:22,wind_direction_10m:315,wind_gusts_10m:38},hourly:h,daily:dl,_demo:true};}
 
 function render(d,dust,demo){const c=d.current;
@@ -328,13 +363,7 @@ $('mini').innerHTML=[['الرياح',`${fmt(c.wind_speed_10m)} كم/س`],['ال�
 const dv=dust?dust.dust:null;const dl=dv==null?'غير متاح':dv<50?'منخفض':dv<150?'متوسط':dv<400?'مرتفع':'شديد';
 const stats=[['الحرارة',fmt(c.temperature_2m),'°',`الإحساس ${fmt(c.apparent_temperature)}°`],['سرعة الرياح',fmt(c.wind_speed_10m),'كم/س',`${dirName(c.wind_direction_10m)} ${arrow(c.wind_direction_10m,12)}`],['هبات الرياح',fmt(c.wind_gusts_10m),'كم/س',c.wind_gusts_10m>=40?'قوية':'معتدلة'],['المطر الآن',fmt(c.precipitation,1),'مم',`الساعات الثلاث القادمة ${fmt(nextRain,1)} مم`],['الرطوبة',fmt(c.relative_humidity_2m),'٪',''],['الغيوم',fmt(c.cloud_cover),'٪',CODES[c.weather_code]||''],['الغبار',dv==null?'--':fmt(dv),dv==null?'':'ميكروغرام/م³',dl]];
 $('nowGrid').innerHTML=stats.map(s=>`<div class="st"><small>${s[0]}</small><b>${s[1]}<em>${s[2]}</em></b><div class="sub" style="display:flex;gap:4px;align-items:center">${s[3]}</div></div>`).join('');
-const al=[];const warnI='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const maxG=Math.max(...d.hourly.wind_gusts_10m.slice(H0,H0+24));const sumR=d.hourly.precipitation.slice(H0,H0+24).reduce((a,b)=>a+(b||0),0);
-if(maxG>=50)al.push(['هبات رياح قوية',`قد تصل الهبات إلى ${fmt(maxG)} كم/س خلال ٢٤ ساعة. ثبّت الخيام جيداً وتجنّب إشعال النار في الهواء الطلق.`]);
-else if(maxG>=35)al.push(['رياح نشطة',`هبات حتى ${fmt(maxG)} كم/س قد تثير الرمال في النفود المكشوفة.`]);
-if(sumR>=5)al.push(['أمطار متوقعة',`مجموع متوقع ${fmt(sumR,1)} مم خلال ٢٤ ساعة. ابتعد عن مجاري الأودية والسبخات ولا تقطع الشعاب أثناء جريانها.`]);
-if(dv!=null&&dv>=150)al.push(['غبار مرتفع','الرؤية قد تنخفض. خفف السرعة في الطرق الرملية واحمل كمامة لمرضى الحساسية والربو.']);
-$('alerts').innerHTML=al.length?al.map(a=>`<div class="al">${warnI}<div><b>${a[0]}.</b> ${a[1]}</div></div>`).join(''):`<div class="al ok"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>لا تنبيهات الآن.</b> الأجواء مناسبة للتنزه خلال الساعات القادمة.</div></div>`;
 const CLI='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z" fill="currentColor"/></svg>';const hh=[];for(let i=H0;i<Math.min(H0+24,d.hourly.time.length);i++){const t=new Date(d.hourly.time[i]);const p=d.hourly.precipitation[i]||0;
 hh.push(`<div class="hr${i===H0?' cur':''}"><span class="t">${i===H0?'الآن':hm(t)}</span>${icon(d.hourly.weather_code[i],!d.hourly.is_day[i],30)}<span class="tp">${fmt(d.hourly.temperature_2m[i])}°</span><span class="w">${arrow(d.hourly.wind_direction_10m[i],13)}${fmt(d.hourly.wind_speed_10m[i])}</span><div class="rbar"><i style="height:${Math.min(100,p*18)}%"></i></div><span class="r">${fmt(p,1)} مم • ${fmt(d.hourly.precipitation_probability[i])}٪</span><span class="cl">${CLI}${fmt(d.hourly.cloud_cover[i])}٪</span></div>`);}
 $('hourRow').innerHTML=hh.join('');
@@ -344,7 +373,7 @@ return `<div class="dy"><div class="n">${i===0?'اليوم':dayName(dt)}<small>$
 <div class="tr"><span>${fmt(a)}°</span><div class="trk"><i style="right:${(a-lo)/(hi2-lo||1)*100}%;left:${100-(b-lo)/(hi2-lo||1)*100}%"></i></div><span>${fmt(b)}°</span></div>
 <div class="rn"><span>${fmt(today.precipitation_sum[i],1)} مم</span><div class="trk"><i style="right:0;width:${today.precipitation_sum[i]/mr*100}%"></i></div><span>${fmt(today.precipitation_probability_max[i])}٪</span></div>
 <div class="wd">${arrow(today.wind_direction_10m_dominant[i],14)} ${fmt(today.wind_speed_10m_max[i])} كم/س <span style="opacity:.7">هبات ${fmt(today.wind_gusts_10m_max[i])}</span><span style="opacity:.7">• سحب ${fmt(today.cloud_cover_mean?.[i])}٪</span></div></div>`}).join('');
-tips(c,maxG,sumR,dv,today);advice(c,dust);
+tips(c,maxG,sumR,dv,today);advice(c,dust);LAST={d,dust};buildPlan();
 const tt=new Date();$('upd').textContent=(demo?'بيانات تجريبية • ':'آخر تحديث ')+tt.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});
 $('nowNote').textContent=demo?'بيانات تجريبية':(d._ec?'الرياح والأمطار والسحب من نموذج ECMWF • تحديث كل ١٥ دقيقة':'تحديث تلقائي كل ١٥ دقيقة');}
 
@@ -374,6 +403,72 @@ T.push(['fire','النار بأمان','أشعلها في حفرة بعيدة ع
 ['bag','اترك المكان نظيفاً','اجمع نفاياتك في أكياس وخذها معك، فالرمل يدفن المخلفات وتضر الحيوانات.',0]);
 $('tipList').innerHTML=T.map(t=>`<div class="tip${t[3]?' now':''}"><div class="ic">${I[t[0]]}</div><div><h3>${esc(t[1])}${t[3]?'<span class="tag">حسب طقس اليوم</span>':''}</h3><p>${esc(t[2])}</p></div></div>`).join('');}
 
+
+/* ---------- trip planner ---------- */
+let LAST=null,SEL=null;
+const AR='٠١٢٣٤٥٦٧٨٩';
+const norm=s=>String(s).replace(/[ً-ٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/يوم/g,'').replace(/(^|\s)ال/g,'$1').replace(/\s+/g,'');
+const dayDate=s=>new Date(s+'T12:00:00');
+const wkName=s=>dayDate(s).toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long'});
+const dLabel=(s,i)=>i===0?'اليوم':i===1?'بكرة':wkName(s);
+function findDay(q){const days=LAST.d.daily.time;const raw=String(q).trim();if(!raw)return -1;const n=norm(raw);
+if(/بعدبكر|بعدغد/.test(n))return 2;if(/بكر|غدا|غد$/.test(n))return 1;if(/اليوم|^يوم$|الحين|حين|ليله/.test(raw)&&!days.some(x=>n.includes(norm(wkName(x)))))return 0;
+let i=days.findIndex(x=>n.includes(norm(wkName(x))));if(i>=0)return i;
+const m=n.match(/\d{1,2}/);if(m){i=days.findIndex(x=>+x.slice(8,10)===+m[0]);if(i>=0)return i;}return -1;}
+function buildPlan(){if(!LAST)return;const days=LAST.d.daily.time;
+$('pdl').innerHTML=days.map((s,i)=>`<option value="${dLabel(s,i)}"></option>`).join('');
+$('pchips').innerHTML=days.map((s,i)=>{const st=periodStats(s,'day');const col=st.n?(st.wind>13?'#b4341c':st.wind>=5?'#d29a1c':'#4f6d1f'):'#aaa';
+return `<button type="button" data-i="${i}" aria-pressed="${SEL===i}"><i style="background:${col}"></i>${dLabel(s,i)} <span style="opacity:.7">${dayDate(s).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short'})}</span></button>`}).join('');
+if(SEL!=null)showPlan(SEL);}
+function periodStats(day,which){const H=LAST.d.hourly,dh=LAST.dust&&LAST.dust._h;const next=new Date(dayDate(day).getTime()+864e5);const nd=`${next.getFullYear()}-${String(next.getMonth()+1).padStart(2,'0')}-${String(next.getDate()).padStart(2,'0')}`;
+const idx=[];H.time.forEach((t,i)=>{const d=t.slice(0,10),h=+t.slice(11,13);if(which==='day'?(d===day&&h>=6&&h<18):((d===day&&h>=18)||(d===nd&&h<6)))idx.push(i);});
+const v=k=>idx.map(i=>H[k][i]).filter(x=>x!=null);const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+let sx=0,sy=0;idx.forEach(i=>{const r=H.wind_direction_10m[i]*Math.PI/180,w=H.wind_speed_10m[i]||0;sx+=Math.sin(r)*w;sy+=Math.cos(r)*w;});
+let dust=null;if(dh){const dm={};dh.time.forEach((t,i)=>dm[t]=dh.dust[i]);const ds=idx.map(i=>dm[H.time[i]]).filter(x=>x!=null);if(ds.length)dust=Math.max(...ds);}
+const w=v('wind_speed_10m'),tp=v('temperature_2m');
+return{n:idx.length,wind:avg(w),wmax:w.length?Math.max(...w):null,gust:v('wind_gusts_10m').length?Math.max(...v('wind_gusts_10m')):null,dir:(Math.atan2(sx,sy)*180/Math.PI+360)%360,
+tmin:tp.length?Math.min(...tp):null,tmax:tp.length?Math.max(...tp):null,tavg:avg(tp),rain:v('precipitation').reduce((a,b)=>a+b,0),prob:v('precipitation_probability').length?Math.max(...v('precipitation_probability')):null,cloud:avg(v('cloud_cover')),dust,idx};}
+function pickAdvice(w,tp,dusty){
+if(dusty)return{em:'😷',a:'#8a4a12',bg:'#f6dcc0',tag:'غبار',txt:'اجلس ببيتكم ولا تكشت! الغبار غير مناسب للطلعات الخارجية.'};
+if(w>13)return{em:'⚠️',a:'#b4341c',bg:'#fbdcd2',tag:'رياح قوية',txt:'الجو غير مناسب للكشتات الخارجية، الرياح قوية. الأفضل تأجل طلعتك.'};
+if(tp<15)return{em:'🥶',a:'#1f5f9e',bg:'#dcebfa',tag:'برد',txt:'الجو بارد! إذا معك شحنة حطب وملابس شتوية، اكشت واستمتع بالأجواء.'};
+if(w>=5)return{em:'🏕️',a:'#8a6a0c',bg:'#fbeec4',tag:'مناسب',txt:'الجو مناسب للكشتات، لكن انتبه لحركة الرياح واستمتع بطلعتك.'};
+return{em:'🔥',a:'#3f6a14',bg:'#e2f0cc',tag:'ممتاز',txt:'الجو فنان للكشتات! رياح هادئة وأجواء ممتازة، جهز أغراضك وانطلق!'};}
+const dustLvl=x=>x==null?'غير متاح':x>=150?'مرتفع':x>=50?'متوسط':'منخفض';
+function showPlan(i){SEL=i;const day=LAST.d.daily.time[i];const D=periodStats(day,'day'),N=periodStats(day,'night');
+document.querySelectorAll('#pchips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+if(!D.n){$('pres').innerHTML='<div class="note">ما عندي بيانات كافية لهذا اليوم.</div>';return;}
+const dusty=D.dust!=null&&D.dust>=150;const s=pickAdvice(D.wind,D.tavg,dusty);const name=dLabel(day,i);
+const notes=[];
+if(N.n){if(D.wind<=13&&N.wind>13)notes.push(['hot',`🌬️ انتبه! النهار زين بس بالليل الرياح تقوى لين ${fmt(N.wind)} كم/س وهبات ${fmt(N.gust)}. خلها طلعة نهارية وارجع قبل المغرب، وإذا بتبات ثبّت الخيمة والأوتاد زين.`]);
+else if(D.wind<=13&&N.wind>=D.wind+4)notes.push(['',`🌬️ الرياح تزيد شوي بعد المغرب (حوالي ${fmt(N.wind)} كم/س ${dirName(N.dir)}). خل النار بعيد عن الخيمة وبجهة الريح المعاكسة.`]);
+if(D.wind>13&&N.wind<=13)notes.push(['',`🌙 الريح تهدأ بالليل (حوالي ${fmt(N.wind)} كم/س). لو ودك تطلع، خلها سهرة بعد المغرب بدل النهار.`]);
+if(s.tag!=='برد'&&N.tmin!=null&&N.tmin<15)notes.push(['',`🥶 الليل بارد والصغرى ${fmt(N.tmin)}°، لا تنسى الحطب والفروة.`]);
+if(!dusty&&N.dust!=null&&N.dust>=150)notes.push(['hot','😷 الغبار يزيد بالليل، لا تطوّل السهرة برا.']);}
+const rain=D.rain+(N.rain||0);if(rain>=2)notes.push(['hot',`🌧️ متوقع مطر حوالي ${fmt(rain,1)} مم. ابعد عن الشعاب ومجاري الأودية ولا تخيّم في المنخفضات.`]);
+else if(rain>0.2)notes.push(['',`🌦️ فيه رشّات خفيفة متوقعة (${fmt(rain,1)} مم)، خذ معك مشمع.`]);
+const card=(t,ic,P)=>`<div class="dnc"><h5>${ic} ${t}</h5><dl>
+<dt>الحرارة</dt><dd>${fmt(P.tmin)}° – ${fmt(P.tmax)}°</dd>
+<dt>الرياح</dt><dd>${arrow(P.dir,13)} ${fmt(P.wind)} كم/س <span style="font-weight:400;color:var(--mute)">${dirName(P.dir)}</span></dd>
+<dt>أقصى رياح</dt><dd>${fmt(P.wmax)} كم/س</dd>
+<dt>الهبات</dt><dd>${fmt(P.gust)} كم/س</dd>
+<dt>المطر</dt><dd style="color:var(--rain)">${fmt(P.rain,1)} مم • ${fmt(P.prob)}٪</dd>
+<dt>السحب</dt><dd>${fmt(P.cloud)}٪</dd>
+<dt>الغبار</dt><dd>${dustLvl(P.dust)}</dd></dl></div>`;
+const H=LAST.d.hourly,all=[...D.idx,...N.idx].sort((a,b)=>a-b);const mx=Math.max(20,...all.map(k=>H.wind_speed_10m[k]||0));
+const bars=all.map(k=>{const w=H.wind_speed_10m[k]||0,h=+H.time[k].slice(11,13),nt=h>=18||h<6;const col=w>13?'#c8442a':w>=5?'#e0a326':'#5d8a2a';
+return `<div class="${nt?'n':''}" title="${h}:00 • ${Math.round(w)} كم/س"><b style="height:${w/mx*100}%;background:${col}"></b></div>`}).join('');
+$('pres').innerHTML=`<h4>تقرير ${name} ${dayDate(day).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long'})}</h4>
+<div class="advice" style="--a:${s.a};--abg:${s.bg}"><div class="em" aria-hidden="true">${s.em}</div><div class="hd2">🌤️ نصيحة يوم ${esc(name)} <small>${s.tag}</small></div><p>${s.txt}</p>
+<div class="why"><span>رياح النهار ${fmt(D.wind)} كم/س</span><span>رياح الليل ${fmt(N.wind)} كم/س</span><span>حرارة النهار ${fmt(D.tavg)}°</span><span>الغبار ${dustLvl(D.dust)}</span></div></div>
+${notes.length?`<div class="notes">${notes.map(n=>`<div class="note ${n[0]}">${n[1]}</div>`).join('')}</div>`:''}
+<div class="dn">${card('النهار (٦ص – ٦م)','☀️',D)}${card('الليل (٦م – ٦ص)','🌙',N)}</div>
+<div class="wch"><small>سرعة الرياح ساعة بساعة من ٦ الصبح إلى ٦ صباح اليوم اللي بعده، والخلفية الداكنة لساعات الليل</small>
+<div class="bars">${bars}</div><div class="blab"><span>٦ص</span><span>١٢م</span><span>٦م</span><span>١٢ص</span><span>٦ص</span></div>
+<div class="lg"><span><i style="background:#5d8a2a"></i>هادئة أقل من ٥</span><span><i style="background:#e0a326"></i>من ٥ إلى ١٣</span><span><i style="background:#c8442a"></i>قوية فوق ١٣</span></div></div>`;}
+$('pf').addEventListener('submit',e=>{e.preventDefault();if(!LAST)return;const i=findDay($('pq').value);
+if(i<0){$('perr').textContent='ما لقيت هاليوم 🤔 اكتب اسم يوم خلال الأسبوع الجاي، مثل السبت أو بكرة.';return;}$('perr').textContent='';showPlan(i);});
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('perr').textContent='';$('pq').value=b.textContent.trim().split(' ')[0];showPlan(+b.dataset.i);});
 const hr=$('hourRow');$('hPrev').onclick=()=>hr.scrollBy({left:300,behavior:'smooth'});$('hNext').onclick=()=>hr.scrollBy({left:-300,behavior:'smooth'});
 load();setInterval(load,REFRESH);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
