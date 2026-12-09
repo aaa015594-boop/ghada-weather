@@ -440,10 +440,10 @@ document.querySelectorAll('#pchips button').forEach(b=>b.setAttribute('aria-pres
 if(!D.n){$('pres').innerHTML='<div class="note">ما عندي بيانات كافية لهذا اليوم.</div>';return;}
 const dusty=D.dust!=null&&D.dust>=150;const s=pickAdvice(D.wind,D.tavg,dusty);const name=dLabel(day,i);
 const notes=[];
-if(N.n){if(D.wind<=13&&N.wind>13)notes.push(['hot',`🌬️ انتبه! النهار زين بس بالليل الرياح تقوى لين ${fmt(N.wind)} كم/س وهبات ${fmt(N.gust)}. خلها طلعة نهارية وارجع قبل المغرب، وإذا بتبات ثبّت الخيمة والأوتاد زين.`]);
-else if(D.wind<=13&&N.wind>=D.wind+4)notes.push(['',`🌬️ الرياح تزيد شوي بعد المغرب (حوالي ${fmt(N.wind)} كم/س ${dirName(N.dir)}). خل النار بعيد عن الخيمة وبجهة الريح المعاكسة.`]);
-if(D.wind>13&&N.wind<=13)notes.push(['',`🌙 الريح تهدأ بالليل (حوالي ${fmt(N.wind)} كم/س). لو ودك تطلع، خلها سهرة بعد المغرب بدل النهار.`]);
-if(s.tag!=='برد'&&N.tmin!=null&&N.tmin<15)notes.push(['',`🥶 الليل بارد والصغرى ${fmt(N.tmin)}°، لا تنسى الحطب والفروة.`]);
+if(N.n){if(D.wind<=13&&N.wind>13)notes.push(['hot',dusty?`🌬️ وفوق الغبار، الرياح تقوى بالليل لين ${fmt(N.wind)} كم/س وهبات ${fmt(N.gust)}. أجّلها أحسن لك.`:`🌬️ انتبه! النهار زين بس بالليل الرياح تقوى لين ${fmt(N.wind)} كم/س وهبات ${fmt(N.gust)}. خلها طلعة نهارية وارجع قبل المغرب، وإذا بتبات ثبّت الخيمة والأوتاد زين.`]);
+else if(!dusty&&D.wind<=13&&N.wind>=D.wind+4)notes.push(['',`🌬️ الرياح تزيد شوي بعد المغرب (حوالي ${fmt(N.wind)} كم/س ${dirName(N.dir)}). خل النار بعيد عن الخيمة وبجهة الريح المعاكسة.`]);
+if(!dusty&&D.wind>13&&N.wind<=13)notes.push(['',`🌙 الريح تهدأ بالليل (حوالي ${fmt(N.wind)} كم/س). لو ودك تطلع، خلها سهرة بعد المغرب بدل النهار.`]);
+if(!dusty&&s.tag!=='برد'&&N.tmin!=null&&N.tmin<15)notes.push(['',`🥶 الليل بارد والصغرى ${fmt(N.tmin)}°، لا تنسى الحطب والفروة.`]);
 if(!dusty&&N.dust!=null&&N.dust>=150)notes.push(['hot','😷 الغبار يزيد بالليل، لا تطوّل السهرة برا.']);}
 const rain=D.rain+(N.rain||0);if(rain>=2)notes.push(['hot',`🌧️ متوقع مطر حوالي ${fmt(rain,1)} مم. ابعد عن الشعاب ومجاري الأودية ولا تخيّم في المنخفضات.`]);
 else if(rain>0.2)notes.push(['',`🌦️ فيه رشّات خفيفة متوقعة (${fmt(rain,1)} مم)، خذ معك مشمع.`]);
